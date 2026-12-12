@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Jelajah Budaya Nusantara</title>
+<meta name="claude:search" content="Media pembelajaran interaktif IPAS Kelas VI berbentuk permainan edukasi. Murid menjelajahi peta sketsa Indonesia, mencocokkan kartu budaya dengan daerah asalnya, membalik kartu kearifan lokal, dan menjawab kuis tentang kebhinekaan, lengkap dengan bintang pencapaian.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fbf6ee;--card:#fff;--tx:#2b2118;--mut:#6f6256;--pri:#8b5e34;--pri2:#d2b48c;--ln:#e3d3bd;--ok:#2e7d32;--no:#b3392b;--sea:#eef3f7;--sun:#fff3d6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1712;--card:#2a221a;--tx:#f1e8dc;--mut:#bfae98;--pri:#e0b684;--pri2:#6b4f33;--ln:#4a3b2c;--sea:#1f2a33;--sun:#3d3322}}
+:root[data-theme="dark"]{--bg:#1c1712;--card:#2a221a;--tx:#f1e8dc;--mut:#bfae98;--pri:#e0b684;--pri2:#6b4f33;--ln:#4a3b2c;--sea:#1f2a33;--sun:#3d3322}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:18px/1.55 Georgia,"Times New Roman",serif}
+header{background:var(--pri2);color:#2b2118;text-align:center;padding:14px 12px 6px;position:relative}
+h1{margin:0;font-size:1.9rem;letter-spacing:.3px}header p{margin:2px 0 6px;font-style:italic}
+#flags{display:block;width:100%;height:34px}
+.bar{display:flex;justify-content:center;gap:14px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:var(--card);border-bottom:2px solid var(--ln);font-weight:700}
+.stars{font-size:1.5rem;color:#c98a1b;letter-spacing:3px}.stars i{color:#cdbfae;font-style:normal}
+nav{display:flex;gap:8px;justify-content:center;padding:12px;flex-wrap:wrap}
+nav button{border:2px solid var(--pri);background:var(--card);color:var(--pri);font:inherit;font-weight:700;padding:10px 18px;border-radius:12px;cursor:pointer;transition:transform .15s}
+nav button:hover{transform:translateY(-2px)}nav button[aria-selected=true]{background:var(--pri);color:var(--bg)}
+main{max-width:1000px;margin:0 auto;padding:0 14px 30px}section{display:none}section.on{display:block;animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:2px solid var(--ln);border-radius:16px;padding:14px 18px;margin:12px 0}
+.mut{color:var(--mut)}h2{margin:.1rem 0 .4rem;font-size:1.4rem}
+svg.map{width:100%;height:auto;background:var(--sea);border-radius:16px;border:2px solid var(--ln);display:block}
+.r{cursor:pointer;stroke:#5b4a3a;stroke-width:1.2;stroke-linejoin:round;transition:filter .15s,transform .2s;transform-box:fill-box;transform-origin:center}
+.r:hover,.r:focus{filter:brightness(.9) drop-shadow(0 2px 3px rgba(0,0,0,.35));transform:scale(1.04);outline:none}
+.r.vis{stroke:#6b8e23;stroke-width:3}.r.done{stroke:var(--ok);stroke-width:3.5}.r.hint{animation:pl .7s 3}
+@keyframes pl{50%{filter:brightness(1.35);transform:scale(1.08)}}
+.lb{font:700 9.5px Georgia,serif;fill:#3b2b1c;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.prog{height:12px;background:var(--ln);border-radius:99px;overflow:hidden;margin:6px 0}.prog b{display:block;height:100%;background:var(--pri);width:0;transition:width .4s}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chip{background:var(--sun);border:2px solid var(--pri2);border-radius:99px;padding:5px 12px;font-weight:700;animation:in .4s backwards}
+.btn{font:inherit;font-weight:700;padding:10px 20px;border-radius:12px;border:0;background:var(--pri);color:var(--bg);cursor:pointer;margin:4px 6px 4px 0}.btn.alt{background:transparent;color:var(--pri);border:2px solid var(--pri)}
+.tray{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.tray button{font:inherit;font-weight:700;padding:12px 16px;border-radius:14px;border:3px solid var(--pri);background:var(--card);color:var(--tx);cursor:pointer;min-width:150px;transition:transform .15s}
+.tray button.sel{background:var(--sun);transform:scale(1.07)}.tray button.ok{background:#dff0df;border-color:var(--ok);color:#1b5e20;cursor:default}
+.msg{min-height:2.4em;font-weight:700}.good{color:var(--ok)}.bad{color:var(--no)}.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:12px 0}
+.flip{perspective:900px;height:210px;cursor:pointer;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left}
+.fi{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}.flip.on .fi{transform:rotateY(180deg)}
+.fa,.fb{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;border:3px solid var(--pri2);padding:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.fa{background:var(--card)}.fa b{font-size:1.5rem}.fb{background:var(--sun);transform:rotateY(180deg);font-size:1rem}.fb u{font-weight:700;text-decoration:none;color:var(--pri)}
+.opt{display:block;width:100%;text-align:left;font:inherit;padding:12px 14px;margin:8px 0;border-radius:12px;border:2px solid var(--ln);background:var(--card);color:var(--tx);cursor:pointer;transition:transform .12s}.opt:hover:not(:disabled){transform:translateX(4px);border-color:var(--pri)}
+.opt.ok{background:#dff0df;border-color:var(--ok);color:#1b5e20}.opt.no{background:#fbe5e2;border-color:var(--no);color:#7b241c}
+#cf{position:fixed;inset:0;pointer-events:none;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><h1>Jelajah Budaya Nusantara</h1><p>IPAS Kelas VI • Kebhinekaan dan Kearifan Lokal</p><svg id="flags" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"></svg></header>
+<div class="bar"><span>Bintangmu:</span><span class="stars" id="st" aria-live="polite"></span><span class="mut" id="stn"></span></div>
+<nav role="tablist"><button role="tab" data-t="peta" aria-selected="true">1. Jelajahi Peta</button><button role="tab" data-t="cocok" aria-selected="false">2. Cocokkan Kartu</button><button role="tab" data-t="arif" aria-selected="false">3. Kartu Kearifan</button><button role="tab" data-t="kuis" aria-selected="false">4. Kuis Cepat</button></nav>
+<main>
+<section id="peta" class="on"><p class="mut">Sentuh setiap wilayah pada peta untuk menemukan budaya dan kearifan lokalnya. Jelajahi ketujuh wilayah untuk mendapat bintang!</p><div id="m1"></div>
+<div class="card" id="info"><h2>Pilih wilayah</h2><p class="mut">Informasi akan muncul di sini.</p></div>
+<div class="card"><b id="pt">0 dari 7 wilayah dijelajahi</b><div class="prog"><b id="pb"></b></div><button class="btn alt" id="rnd">Pilihkan wilayah acak</button></div></section>
+<section id="cocok"><p class="mut">Pilih satu kartu budaya, lalu sentuh wilayah asalnya pada peta. Semakin sedikit salah, semakin banyak bintang.</p><div class="tray" id="tray"></div><div class="msg" id="msg"></div><button class="btn alt" id="hint">Beri petunjuk</button><button class="btn alt" id="rs2">Acak ulang</button><div id="m2" style="margin-top:8px"></div><div class="card" id="res" hidden></div></section>
+<section id="arif"><p class="mut">Sentuh kartu untuk membaliknya dan menemukan arti serta nilai kearifan lokalnya. Balik semua kartu untuk mendapat bintang!</p><div class="grid" id="fg"></div><div class="card"><b id="fc">0 dari 6 kartu dibuka</b><div class="prog"><b id="fp"></b></div></div></section>
+<section id="kuis"><div class="card" id="qbox"></div></section>
+</main><canvas id="cf"></canvas>
+<script>
+const R=[{"n": "Sumatra", "c": "#F6C26B", "p": "M18,22 40,26 65,46 90,66 107,83 125,108 125,136 111,136 90,118 70,98 50,73 25,52 Z", "l": [67, 76], "b": ["Rumah Gadang (Sumatra Barat)", "Tari Saman (Aceh)", "Ulos (Sumatra Utara)", "Rendang (Sumatra Barat)"], "k": "Lubuk Larangan", "d": "Warga menetapkan bagian sungai yang tidak boleh diambil ikannya agar ikan tetap lestari. Nilai: menjaga lingkungan bersama."}, {"n": "Jawa", "c": "#9AD1A6", "p": "M117,145 145,140 175,142 207,155 210,164 175,161 145,156 125,153 Z", "l": [163, 177], "b": ["Joglo (Jawa Tengah)", "Angklung (Jawa Barat)", "Batik", "Gudeg (Yogyakarta)"], "k": "Sambatan", "d": "Warga saling membantu pekerjaan berat tetangga tanpa upah. Nilai: gotong royong."}, {"n": "Kalimantan", "c": "#F4A6A0", "p": "M154,62 175,59 200,44 223,29 242,9 255,26 241,66 231,98 225,117 205,118 180,113 165,110 157,88 Z", "l": [198, 66], "b": ["Rumah Betang", "Sape (alat musik Dayak)", "Kain Sasirangan (Kalimantan Selatan)", "Soto Banjar (Kalimantan Selatan)"], "k": "Rumah Betang", "d": "Banyak keluarga tinggal bersama dan menyelesaikan masalah lewat musyawarah. Nilai: musyawarah dan kebersamaan."}, {"n": "Sulawesi", "c": "#A9C8F0", "p": "M260,70 275,65 313,63 317,70 295,74 282,74 298,87 279,88 284,107 298,123 288,131 277,122 274,107 269,133 260,132 263,108 254,104 Z", "l": [291, 148], "b": ["Tongkonan (Sulawesi Selatan)", "Tari Maengket (Sulawesi Utara)", "Baju Bodo (Sulawesi Selatan)", "Coto Makassar (Sulawesi Selatan)"], "k": "Mapalus", "d": "Tradisi bekerja bersama-sama di Minahasa. Nilai: gotong royong."}, {"n": "Bali dan Nusa Tenggara", "c": "#E7B5E8", "p": "M210,159 222,160 226,166 213,165 Z M230,163 252,162 255,167 231,168 Z M257,162 301,160 303,167 260,167 Z M301,170 315,171 335,164 310,180 302,180 Z", "l": [260, 190], "b": ["Rumah adat Sumba (NTT)", "Tari Kecak (Bali)", "Tenun ikat (NTT)", "Sate lilit (Bali)"], "k": "Subak", "d": "Pembagian air sawah yang adil dengan prinsip menjaga hubungan baik dengan sesama dan alam. Nilai: keadilan dan peduli alam."}, {"n": "Maluku", "c": "#FFE08A", "p": "M327,61 345,60 349,72 337,81 330,73 Z M339,108 355,108 358,116 345,117 Z", "l": [359, 49], "b": ["Baileo", "Tari Cakalele dan Tifa", "Baju Cele", "Papeda"], "k": "Pela Gandong", "d": "Ikatan persaudaraan antardesa yang saling membantu, termasuk antarwarga berbeda agama. Nilai: persaudaraan dan toleransi."}, {"n": "Papua", "c": "#B7E4D8", "p": "M373,87 393,83 410,86 443,93 475,104 475,168 457,160 442,133 418,117 395,118 387,107 394,101 378,93 Z M395,133 409,134 409,140 396,139 Z", "l": [431, 120], "b": ["Honai", "Tari Yospan dan Tifa", "Noken", "Papeda"], "k": "Sasi", "d": "Larangan adat mengambil hasil alam untuk sementara agar alam pulih. Nilai: menjaga lingkungan."}],C=[["Rumah Gadang", "Sumatra"], ["Tari Saman", "Sumatra"], ["Angklung", "Jawa"], ["Rumah Betang", "Kalimantan"], ["Tongkonan", "Sulawesi"], ["Tari Kecak", "Bali dan Nusa Tenggara"], ["Tari Cakalele", "Maluku"], ["Honai", "Papua"]],Q=[["Apa arti Bhinneka Tunggal Ika?", ["Berbeda-beda tetapi tetap satu", "Semua orang harus sama", "Bersatu karena sama", "Banyak tetapi terpisah"], 0, "Bhinneka berarti beraneka ragam, tunggal berarti satu, ika berarti itu."], ["Subak, sistem pembagian air sawah yang adil, berasal dari daerah mana?", ["Papua", "Bali", "Aceh", "Kalimantan"], 1, "Subak adalah kearifan lokal dari Bali."], ["Sikap manakah yang menjaga kebhinekaan?", ["Menertawakan logat teman", "Mendengarkan teman berlogat berbeda", "Memilih teman yang sama saja", "Mengejek pakaian adat"], 1, "Mendengarkan dan menghargai perbedaan menjaga persatuan."], ["Apa yang dimaksud kearifan lokal?", ["Barang mahal dari luar negeri", "Nilai dan kebiasaan baik suatu daerah yang diwariskan", "Aturan yang hanya berlaku di kota", "Permainan modern"], 1, "Kearifan lokal diwariskan turun-temurun dan membantu masyarakat hidup rukun."], ["Pela Gandong dari Maluku mengajarkan nilai ...", ["Persaudaraan antardesa", "Persaingan antarwarga", "Menutup diri", "Mengambil sebanyak-banyaknya"], 0, "Pela Gandong adalah ikatan persaudaraan yang saling membantu."]],K=[["Sambatan", "Jawa", "Warga saling membantu pekerjaan berat tetangga tanpa upah.", "Gotong royong"], ["Tepa Selira", "Jawa", "Ikut merasakan perasaan orang lain sebelum berkata atau bertindak.", "Toleransi"], ["Rumah Betang", "Kalimantan", "Banyak keluarga tinggal bersama dan menyelesaikan masalah lewat musyawarah.", "Musyawarah"], ["Pela Gandong", "Maluku", "Ikatan persaudaraan antardesa yang saling membantu, termasuk antarwarga berbeda agama.", "Persaudaraan"], ["Subak", "Bali", "Pembagian air sawah yang adil dengan menjaga hubungan baik dengan sesama dan alam.", "Keadilan dan peduli alam"], ["Sasi", "Maluku dan Papua", "Larangan adat mengambil hasil alam untuk sementara agar alam pulih.", "Menjaga lingkungan"]];
+const $=s=>document.querySelector(s),sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+// bendera hias
+(function(){const s=$("#flags"),c=["#c0392b","#e0b684","#5b7fa6","#6b8e23","#b8860b","#8e5a8c"];let h="";for(let i=0;i<20;i++){const x=i*20+3;h+=`<polygon points="${x},3 ${x+16},3 ${x+8},28" fill="${c[i%6]}"/>`}s.innerHTML='<line x1="0" y1="3" x2="400" y2="3" stroke="#6b4f33" stroke-width="2"/>'+h})();
+// bintang
+const S={peta:0,cocok:0,arif:0,kuis:0};
+function stars(){const n=S.peta+S.cocok+S.arif+S.kuis,max=12;$("#st").innerHTML="★".repeat(Math.min(n,max))+"<i>"+"★".repeat(Math.max(0,max-n))+"</i>";$("#stn").textContent=n+" dari "+max}
+stars();
+// konfeti
+function confetti(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=$("#cf"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;const col=["#c0392b","#e0b684","#5b7fa6","#6b8e23","#b8860b","#8e5a8c"],p=Array.from({length:110},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.4,v:2+Math.random()*4,w:6+Math.random()*6,a:Math.random()*6,c:col[Math.floor(Math.random()*6)]}));let f=0;(function d(){x.clearRect(0,0,c.width,c.height);p.forEach(q=>{q.y+=q.v;q.a+=.1;x.save();x.translate(q.x,q.y);x.rotate(q.a);x.fillStyle=q.c;x.fillRect(-q.w/2,-q.w/4,q.w,q.w/2);x.restore()});if(++f<130)requestAnimationFrame(d);else x.clearRect(0,0,c.width,c.height)})()}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.t))});
+function mapSVG(cb){const NS="http://www.w3.org/2000/svg",s=document.createElementNS(NS,"svg");s.setAttribute("class","map");s.setAttribute("viewBox","0 0 490 205");s.setAttribute("role","img");s.setAttribute("aria-label","Peta sketsa wilayah Indonesia, tidak berskala");
+R.forEach((r,i)=>{const p=document.createElementNS(NS,"path");p.setAttribute("d",r.p);p.setAttribute("fill",r.c);p.setAttribute("class","r");p.setAttribute("tabindex","0");p.setAttribute("role","button");p.setAttribute("aria-label",r.n);p.onclick=()=>cb(i,p);p.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();cb(i,p)}};s.appendChild(p);
+const t=document.createElementNS(NS,"text");t.setAttribute("x",r.l[0]);t.setAttribute("y",r.l[1]);t.setAttribute("text-anchor","middle");t.setAttribute("class","lb");t.textContent=r.n;s.appendChild(t)});return s}
+// 1 Peta
+const vis=new Set(),m1=mapSVG(show);$("#m1").appendChild(m1);
+function show(i,p){const r=R[i];(p||m1.querySelectorAll(".r")[i]).classList.add("vis");vis.add(i);
+$("#info").innerHTML=`<h2 style="border-left:10px solid ${r.c};padding-left:10px">${r.n}</h2><div class="chips">${r.b.map((x,k)=>`<span class="chip" style="animation-delay:${k*.08}s">${x}</span>`).join("")}</div><p><b>Kearifan lokal: ${r.k}.</b> ${r.d}</p>`;
+$("#pt").textContent=vis.size+" dari 7 wilayah dijelajahi";$("#pb").style.width=vis.size/7*100+"%";
+if(vis.size===7&&!S.peta){S.peta=1;stars();confetti();$("#pt").textContent="Hebat! Kamu sudah menjelajahi ketujuh wilayah."}}
+$("#rnd").onclick=()=>{const rest=R.map((_,i)=>i).filter(i=>!vis.has(i));const l=rest.length?rest:R.map((_,i)=>i);show(l[Math.floor(Math.random()*l.length)])};
+// 2 Cocokkan
+let sel=null,score=0,miss=0,order=[];const tray=$("#tray"),msg=$("#msg"),m2=mapSVG(pick);$("#m2").appendChild(m2);
+function reset(){sel=null;score=0;miss=0;order=sh(C.map((_,i)=>i));tray.innerHTML="";order.forEach(i=>{const b=document.createElement("button");b.textContent=C[i][0];b.dataset.i=i;b.onclick=()=>{if(b.classList.contains("ok"))return;tray.querySelectorAll("button").forEach(x=>x.classList.remove("sel"));sel=i;b.classList.add("sel");msg.className="msg";msg.textContent="Sekarang sentuh wilayah asal "+C[i][0]+"."};tray.appendChild(b)});m2.querySelectorAll(".r").forEach(p=>p.classList.remove("done","hint"));msg.textContent="";$("#res").hidden=true}
+function pick(i,p){if(sel===null){msg.className="msg bad";msg.textContent="Pilih kartu budaya dulu.";return}const c=C[sel],b=tray.querySelector(`[data-i="${sel}"]`);
+if(R[i].n===c[1]){b.classList.remove("sel");b.classList.add("ok");p.classList.add("done");score++;sel=null;msg.className="msg good";msg.textContent="Benar! "+c[0]+" berasal dari "+c[1]+".";
+if(score===C.length){const n=miss===0?3:miss<=3?2:1;S.cocok=Math.max(S.cocok,n);stars();confetti();const r=$("#res");r.hidden=false;r.innerHTML=`<h2>Semua kartu cocok!</h2><p class="stars">${"★".repeat(n)}</p><p>Kesalahanmu: ${miss}. Budaya kita beragam, tetapi tetap satu.</p>`}}
+else{miss++;msg.className="msg bad";msg.textContent="Belum tepat. Coba pikirkan lagi, wilayah mana ya?";p.classList.remove("shake");void p.getBoundingClientRect();p.classList.add("shake")}}
+$("#hint").onclick=()=>{if(sel===null){msg.className="msg bad";msg.textContent="Pilih kartu dulu, baru minta petunjuk.";return}const i=R.findIndex(r=>r.n===C[sel][1]),p=m2.querySelectorAll(".r")[i];p.classList.remove("hint");void p.getBoundingClientRect();p.classList.add("hint");msg.className="msg";msg.textContent="Petunjuk: perhatikan wilayah yang berkedip."};
+$("#rs2").onclick=reset;reset();
+// 3 Kearifan
+const fl=new Set();K.forEach((k,i)=>{const b=document.createElement("button");b.className="flip";b.setAttribute("aria-label","Kartu "+k[0]);b.innerHTML=`<div class="fi"><div class="fa"><b>${k[0]}</b><span class="mut">${k[1]}</span><small class="mut">Sentuh untuk membalik</small></div><div class="fb"><p style="margin:0 0 8px">${k[2]}</p><p style="margin:0"><u>Nilai: ${k[3]}</u></p></div></div>`;b.onclick=()=>{b.classList.toggle("on");fl.add(i);$("#fc").textContent=fl.size+" dari 6 kartu dibuka";$("#fp").style.width=fl.size/6*100+"%";if(fl.size===6&&!S.arif){S.arif=1;stars();confetti();$("#fc").textContent="Hebat! Semua kartu kearifan lokal sudah kamu buka."}};$("#fg").appendChild(b)});
+// 4 Kuis
+let qi=0,qs=0,order4=sh(Q.map((_,i)=>i));
+function showQ(){const box=$("#qbox"),q=Q[order4[qi]];
+if(!q){const n=qs>=5?3:qs===4?2:qs===3?1:0;S.kuis=Math.max(S.kuis,n);stars();if(n)confetti();box.innerHTML=`<h2>Selesai!</h2><p class="stars">${"★".repeat(n)||"–"}</p><p>Skormu <b>${qs} dari ${Q.length}</b>. ${qs>=4?"Luar biasa, kamu memahami kebhinekaan dengan baik!":"Ayo buka kembali bahan ajar dan coba lagi."}</p><button class="btn" id="rs">Main lagi</button>`;$("#rs").onclick=()=>{qi=0;qs=0;order4=sh(order4);showQ()};return}
+box.innerHTML=`<div class="prog"><b style="width:${qi/Q.length*100}%"></b></div><p class="mut">Pertanyaan ${qi+1} dari ${Q.length}</p><h2>${q[0]}</h2><div id="ops"></div><p class="msg" id="fb"></p>`;
+sh(q[1].map((o,k)=>[o,k])).forEach(([o,k])=>{const b=document.createElement("button");b.className="opt";b.textContent=o;b.onclick=()=>{const ops=[...$("#ops").children];ops.forEach(x=>x.disabled=true);
+if(k===q[2]){b.classList.add("ok");qs++;$("#fb").className="msg good";$("#fb").textContent="Benar! "+q[3]}else{b.classList.add("no");ops.find(x=>x.textContent===q[1][q[2]]).classList.add("ok");$("#fb").className="msg bad";$("#fb").textContent="Belum tepat. "+q[3]}
+const n=document.createElement("button");n.className="btn";n.textContent=qi===Q.length-1?"Lihat hasil":"Lanjut";n.onclick=()=>{qi++;showQ()};$("#fb").after(n)};$("#ops").appendChild(b)})}
+showQ();
+</script></body></html>
